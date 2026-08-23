@@ -207,15 +207,15 @@ public:
     void SetAbsoluteAddress(int64_t v) { absoluteAddress = v; }
     void SetImmediate(int64_t v) { immediate = v; }
 
-    [[nodiscard]] auto& GetMode() const { return mode; }
-    [[nodiscard]] auto& GetRegisterNumber() const { return registerNumber; }
-    [[nodiscard]] auto& GetIndexRegisterType() const { return indexRegisterType; }
-    [[nodiscard]] auto& GetIndexRegisterSize() const { return indexRegisterSize; }
-    [[nodiscard]] auto& GetIndexRegisterNumber() const { return indexRegisterNumber; }
-    [[nodiscard]] auto& GetIndex() const { return index; }
-    [[nodiscard]] auto& GetDisplacement() const { return displacement; }
-    [[nodiscard]] auto& GetAbsoluteAddress() const { return absoluteAddress; }
-    [[nodiscard]] auto& GetImmediate() const { return immediate; }
+    [[nodiscard]] constexpr auto& GetMode() const { return mode; }
+    [[nodiscard]] constexpr auto& GetRegisterNumber() const { return registerNumber; }
+    [[nodiscard]] constexpr auto& GetIndexRegisterType() const { return indexRegisterType; }
+    [[nodiscard]] constexpr auto& GetIndexRegisterSize() const { return indexRegisterSize; }
+    [[nodiscard]] constexpr auto& GetIndexRegisterNumber() const { return indexRegisterNumber; }
+    [[nodiscard]] constexpr auto& GetIndex() const { return index; }
+    [[nodiscard]] constexpr auto& GetDisplacement() const { return displacement; }
+    [[nodiscard]] constexpr auto& GetAbsoluteAddress() const { return absoluteAddress; }
+    [[nodiscard]] constexpr auto& GetImmediate() const { return immediate; }
 
 private:
     AddressModes mode;
@@ -236,8 +236,8 @@ public:
     BranchCondition() : code{ ConditionCodes::UNKNOWN }, displacement{} {}
     void SetCode(ConditionCodes v) { code = v; }
     void SetDisplacement(int64_t v) { displacement = v; }
-    [[nodiscard]] const auto& GetCode() const { return code; }
-    [[nodiscard]] const auto& GetDisplacement() const { return displacement; }
+    [[nodiscard]] constexpr const auto& GetCode() const { return code; }
+    [[nodiscard]] constexpr const auto& GetDisplacement() const { return displacement; }
 private:
     ConditionCodes code;
     int64_t displacement;
@@ -247,7 +247,7 @@ class RegisterList {
 public:
     RegisterList() : registers{} {}
 
-    [[nodiscard]] auto GetRegisterList() const { return registers; }
+    [[nodiscard]] constexpr auto GetRegisterList() const { return registers; }
 
     auto Accumulate(uint32_t start, uint32_t end) {
         if (start > end) {
@@ -272,12 +272,12 @@ public:
     void SetMnemonic(InstructionMnemonics v) { mnemonic = v; }
     void SetSize(OperandSizes v) { size = v; }
 
-    [[nodiscard]] const auto& GetMnemonic() const { return mnemonic; }
-    [[nodiscard]] const auto& GetSize() const { return size; }
-    [[nodiscard]] const auto& GetSourceData() const { return source; }
-    [[nodiscard]] const auto& GetDestinationData() const { return destination; }
-    [[nodiscard]] const auto& GetBranchCondition() const { return branchCondition; }
-    [[nodiscard]] const auto& GetRegisterList() const { return registerList; }
+    [[nodiscard]] constexpr const auto& GetMnemonic() const { return mnemonic; }
+    [[nodiscard]] constexpr const auto& GetSize() const { return size; }
+    [[nodiscard]] constexpr const auto& GetSourceData() const { return source; }
+    [[nodiscard]] constexpr const auto& GetDestinationData() const { return destination; }
+    [[nodiscard]] constexpr const auto& GetBranchCondition() const { return branchCondition; }
+    [[nodiscard]] constexpr const auto& GetRegisterList() const { return registerList; }
 
     auto& GetSourceData() { return source; }
     auto& GetDestinationData() { return destination; }
